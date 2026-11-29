@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Digital SSR</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; background: #ffffff; color: #111111; }
+        h1, h2 { margin-top: 0; }
+        section { margin-bottom: 32px; }
+        form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        input, select, button { padding: 8px 10px; border: 1px solid #333333; background: #ffffff; color: #111111; }
+        button { cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
+        th { background: #f4f4f4; }
+        .actions { display: flex; gap: 6px; align-items: center; }
+        a { color: #111111; text-decoration: none; border: 1px solid #333333; padding: 6px 10px; }
+    </style>
+</head>
+<body>
+    <h1>Biblioteca Digital SSR</h1>
+    {% block content %}{% endblock %}
+</body>
+</html>

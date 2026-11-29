@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section>
+    <h2>Libros</h2>
+    <form action="/libros/crear" method="post">
+        <input type="text" name="titulo" placeholder="Titulo" required>
+        <input type="text" name="autor" placeholder="Autor" required>
+        <input type="text" name="categoria" placeholder="Categoria" required>
+        <input type="number" name="stock" min="0" value="1" required>
+        <button type="submit">Guardar libro</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Titulo</th>
+                <th>Autor</th>
+                <th>Categoria</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for libro in libros %}
+            <tr>
+                <td>{{ libro.id }}</td>
+                <td>{{ libro.titulo }}</td>
+                <td>{{ libro.autor }}</td>
+                <td>{{ libro.categoria }}</td>
+                <td>{{ libro.stock }}</td>
+                <td class="actions">
+                    <a href="/libros/editar/{{ libro.id }}">Editar</a>
+                    <form action="/libros/eliminar/{{ libro.id }}" method="post" style="margin:0;">
+                        <button type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6">Sin libros registrados.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section>
+    <h2>Usuarios</h2>
+    <form action="/usuarios/crear" method="post">
+        <input type="text" name="nombre" placeholder="Nombre completo" required>
+        <input type="email" name="correo" placeholder="Correo electronico" required>
+        <button type="submit">Registrar usuario</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in usuarios %}
+            <tr>
+                <td>{{ u.id }}</td>
+                <td>{{ u.nombre }}</td>
+                <td>{{ u.correo }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3">Sin usuarios registrados.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section>
+    <h2>Prestamos y devoluciones</h2>
+    <form action="/prestamos/crear" method="post">
+        <select name="libro_id" required>
+            <option value="">Selecciona un libro</option>
+            {% for libro in libros %}
+                {% if libro.stock > 0 %}
+                <option value="{{ libro.id }}">{{ libro.titulo }} (Stock: {{ libro.stock }})</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+
+        <select name="usuario_id" required>
+            <option value="">Selecciona un usuario</option>
+            {% for u in usuarios %}
+            <option value="{{ u.id }}">{{ u.nombre }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Registrar prestamo</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Libro</th>
+                <th>Usuario</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Accion</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in prestamos %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.libro }}</td>
+                <td>{{ p.usuario }}</td>
+                <td>{{ p.fecha_prestamo }}</td>
+                <td>{{ p.estado }}</td>
+                <td>
+                    {% if p.estado == 'Prestado' %}
+                    <form action="/prestamos/devolver/{{ p.id }}" method="post" style="margin:0;">
+                        <button type="submit">Marcar devuelto</button>
+                    </form>
+                    {% else %}
+                    Devuelto
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6">Sin prestamos registrados.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+{% endblock %}
